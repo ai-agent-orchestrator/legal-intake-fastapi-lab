@@ -1,132 +1,132 @@
 # Legal Intake FastAPI Lab
 
+**English** | [한국어](README.ko.md)
+
 <!-- PROJECT_EVOLUTION:START -->
-## 적용 개발 원칙과 프로젝트 발전 순서
+## Development Principles and Project Evolution
 
-**기존 10가지 AI Technical PM 운영 원칙으로 개발한 1·2·3 프로젝트를 기반으로, 진화한 designed + grilled + feedbacked Loop + Graph 방법론을 적용해 Legal AI 2차 상업화 개발을 진행할 계획입니다.** 기존 개발 결과물과 새로운 방법론·후속 개발안을 아래 순서로 연결합니다.
+**Projects 1, 2 and 3 were built with the original 10 AI Technical PM operating principles. Building on them, the plan is to apply the evolved designed + grilled + feedbacked Loop + Graph methodology to the second-stage commercial development of Legal AI.** The table below connects the existing work, the new methodology and the follow-up plan in order.
 
-| 순서 | 원칙·저장소 | 핵심 개발 내용과 발전 방향 |
+| Step | Principle / repository | Key work and direction |
 |---|---|---|
-| **0. 적용 개발 원칙** | [**AI Technical PM Operating Principles**](https://github.com/ai-agent-orchestrator/ai-technical-pm-checklist#ai-technical-pm-operating-principles) | 기술 PM·시장 중심 포지셔닝, AI 시대 개발 방식, 초반 유연·후반 확정, 개발·운영·검증의 균형을 적용합니다. 전체·중간·세부 구조를 이해하고, 이벤트를 코드에 연결하며, 모듈별 완료 검증·오류 시 중단·최종 산출물 구축까지 이어지는 **10가지 운영 원칙**입니다. |
-| **1차 개발 묶음 · 1~3** | **기존 10가지 운영 원칙 적용** | 아래 세 공개 프로젝트는 0번 운영 원칙을 적용해 개발한 결과물입니다. 서비스 기반 구축 → Python 기능 확장·검증 → 재사용 RAG·리서치 모듈로 이어집니다. |
-| **1. 법률 AI 서비스 기반** | [**legal-ai-intake-system**](https://github.com/ai-agent-orchestrator/legal-ai-intake-system#readme) | **Spring Boot 기반 법률 접수·상담 준비 프로토타입.** 선택형 접수·사건 분류·준비 자료·공개 정보 검색, 변호사 배정·상태·내부 메모를 연결했습니다. 인증·역할/문의 접근 권한, 입력·세션·출력 보안, 개인정보 마스킹·비용 통제, 운영·마케팅 집계와 위험 이력·Incident·지표 관측을 함께 정리했습니다. [최종 보고서 PDF](https://github.com/ai-agent-orchestrator/legal-ai-intake-system/blob/main/docs/presentation-pdfs/LEGAL_AI_INTAKE_TEAM_PROJECT_REPORT_FINAL_2026-10-26.pdf). |
-| **2. Python 기능 확장·검증** | [**legal-intake-fastapi-lab**](https://github.com/ai-agent-orchestrator/legal-intake-fastapi-lab#readme) | **FastAPI 단독에서 접수·비동기 안내·법률 마케팅을 검증.** 보안 action 9개(문맥·세션 위험·입력 정책·마스킹·실행 용량·예산·출력 정책·마케팅 검토·위험 기록), 용량 확보→예산 예약→호출→정산→반환을 연결했습니다. 게시글·후기·M01 요약·M02 답변 초안까지 **11개 API**로 제한하며, 검사한 초안만 제공하고 자동 외부 게시하지 않습니다. 검색·RAG는 3번 저장소로 분리합니다. |
-| **3. 재사용 RAG·리서치 설계** | [**langchain-rag-research-agent**](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent#readme) | **구 `python-memvid-guardrail`에서 확장한 검색·브리프·리서치 모듈.** memvid는 테스트 환경에서 쓰기가 불안정해 **Chroma 기반 RAG를 개발 기본값**으로 확정했습니다. 키워드+벡터 하이브리드 검색·리랭킹, 보호 구간·토큰 예산·근거 없으면 생성 중단을 설계했습니다. **LangGraph State·엣지**가 분기·재시도·중단·비용을 통제하고, 리서치는 계획→찬성·반대·한계 검색→추출·비교→누락 재검색→작성·검증으로 분업합니다. 도메인 필터와 보안 어댑터를 분리하고, **골든룰 엣지·유사도·놀람도 세 신호**는 공개 구조만 제공합니다. 보정 가중치·게이트와 후속 엔진 개발은 비공개이며, 합성·규칙 기반 시험과 실제 모델 품질 검증은 구분합니다. |
-| **방법론 진화 · 2차 개발에 적용** | [**designed + grilled + feedbacked Loop + Graph**](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) | 1~3의 개발 경험을 바탕으로 설계→질문·검증→계획→피드백→전체 구조 재검토→구현을 반복합니다. `/draft → /grillme → /plan → /feedback → /zoomout → /nightcoding` 루프와 모듈·의존 관계·검증 경로를 연결한 Graph로 모듈 검증과 전체 통합·리팩토링을 함께 수행할 계획입니다. [방법론 소개·시각 자료](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) · [Loop + Graph 가이드](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/docs/loop-graph-dark.pdf). |
-| **2차 개발안 · Legal AI 상업화** | **Spring + FastAPI 통합 → [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (비공개 · 상업화)** | **Spring + FastAPI 통합·비공개 상용화 단계는 Legal AI 2차 개발안에 해당하며, 실제 개발 저장소는 [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (비공개 · 상업화)입니다.** 위의 진화한 **Loop + Graph 방법론을 적용해 개발할 계획**이며, 1~3에서 검증한 보안·검색 모듈을 재사용해 Spring 인증·인가·업무 경계와 FastAPI AI 처리를 연결합니다(`spring-fastapi-async-refactor` 후속 방향). 도메인 온톨로지·자체 DB·다층 보안을 갖춘 Legal AI로 발전시키는 후속 개발·출시 계획입니다. [Legal AI의 위치와 공통 개발 기반](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md). |
+| **0. Applied development principles** | [**AI Technical PM Operating Principles**](https://github.com/ai-agent-orchestrator/ai-technical-pm-checklist#ai-technical-pm-operating-principles) | Technical-PM and market-driven positioning, development practices for the AI era, flexibility early and commitment late, and a balance of development, operations and verification. These **10 operating principles** cover understanding the top, middle and detailed structure, connecting events to code, verifying each module's completion, stopping on errors and building the final deliverable. |
+| **First development set · 1–3** | **Built with the original 10 operating principles** | The three public projects below apply the principles from step 0. They progress from a service foundation, to Python feature extension and verification, to a reusable RAG and research module. |
+| **1. Legal AI service foundation** | [**legal-ai-intake-system**](https://github.com/ai-agent-orchestrator/legal-ai-intake-system#readme) | **A Spring Boot prototype for legal intake and consultation preparation.** It connects guided intake, case classification, preparation materials, public-information search, lawyer assignment, status and internal notes. It also covers authentication, role and inquiry access control, input/session/output security, personal-data masking, cost control, operations and marketing summaries, and observability for risk history, incidents and metrics. [Final report PDF (Korean)](https://github.com/ai-agent-orchestrator/legal-ai-intake-system/blob/main/docs/presentation-pdfs/LEGAL_AI_INTAKE_TEAM_PROJECT_REPORT_FINAL_2026-10-26.pdf). |
+| **2. Python extension and verification** | [**legal-intake-fastapi-lab**](https://github.com/ai-agent-orchestrator/legal-intake-fastapi-lab#readme) | **Verifies intake, asynchronous guidance and legal marketing on FastAPI alone.** It connects nine security actions (context, session risk, input policy, masking, execution capacity, budget, output policy, marketing review, risk record) with the flow acquire capacity → reserve budget → call → settle → release. The scope is capped at **11 APIs**, including posts, reviews, the M01 summary and the M02 reply draft. Only checked drafts are returned, with no automatic external publishing. Search and RAG live in repository 3. |
+| **3. Reusable RAG and research design** | [**langchain-rag-research-agent**](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent#readme) | **Search, briefing and research modules extended from the former `python-memvid-guardrail`.** Because memvid writes were unstable in the test environment, **Chroma-based RAG is the development default**. The design includes keyword + vector hybrid search and reranking, protected spans, token budgets and stopping generation when there is no evidence. **LangGraph State and edges** control branching, retries, stops and cost. Research is divided into plan → search for supporting, opposing and limiting evidence → extract and compare → search again for gaps → write and verify. Domain filters are separated from security adapters. For the **three signals (golden-rule edge, similarity, surprisal)** only the public structure is provided. Calibrated weights, gates and later engine work are private, and synthetic or rule-based tests are kept distinct from real-model quality verification. |
+| **Evolved methodology · applied to stage 2** | [**designed + grilled + feedbacked Loop + Graph**](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) | Based on the experience from 1–3, it repeats design → questioning and verification → planning → feedback → whole-structure review → implementation. The plan is to combine the `/draft → /grillme → /plan → /feedback → /zoomout → /nightcoding` loop with a Graph of modules, dependencies and verification paths, so that module verification and whole-system integration and refactoring proceed together. [Methodology and visuals](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) · [Loop + Graph guide](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/docs/loop-graph-dark.pdf). |
+| **Stage 2 plan · Legal AI commercialization** | **Spring + FastAPI integration → [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (private · commercial)** | **The Spring + FastAPI integration and private commercialization step is the second-stage Legal AI plan, and its development repository is [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (private · commercial).** It is **planned to be developed with the evolved Loop + Graph methodology** above, reusing the security and search modules verified in 1–3 and connecting Spring authentication, authorization and business boundaries with FastAPI AI processing (the follow-up direction of `spring-fastapi-async-refactor`). This is a follow-up development and release plan to grow it into a Legal AI with a domain ontology, its own database and layered security. [Where Legal AI fits and the shared development foundation](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md). |
 
-### 방법론의 진화와 Legal AI 2차 개발안
+### Methodology Evolution and the Stage 2 Legal AI Plan
 
-[![경험을 기반으로 Loop + Graph를 갱신하며 다음 개발·상업화에 적용하는 발전 흐름](assets/methodology/loop-graph-evolution.png)](assets/methodology/loop-graph-evolution.png)
+[![Evolution flow: updating Loop + Graph from experience and applying it to the next development and commercialization](assets/methodology/loop-graph-evolution.png)](assets/methodology/loop-graph-evolution.png)
 
-[![designed + grilled + feedbacked Loop + Graph를 공통 기반으로 하는 Multi-Agent Core·Legal AI·Medical AI](assets/methodology/three-domains-loop-graph.png)](assets/methodology/three-domains-loop-graph.png)
+[![Multi-Agent Core, Legal AI and Medical AI on the shared designed + grilled + feedbacked Loop + Graph foundation](assets/methodology/three-domains-loop-graph.png)](assets/methodology/three-domains-loop-graph.png)
 
-**이 문서의 2차 개발안은 두 번째 그림의 Legal AI 영역입니다.** 기존 1~3의 결과물을 재사용하고, 진화한 방법론을 적용해 Spring + FastAPI 통합과 별도 비공개 Legal AI 상업화 개발로 이어갈 계획입니다. [방법론 원문](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md)
+**The stage 2 plan in this document is the Legal AI area of the second diagram.** The plan is to reuse the results of 1–3, apply the evolved methodology, and continue into Spring + FastAPI integration and a separate private commercial Legal AI. [Methodology source](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md)
 
 <!-- PROJECT_EVOLUTION:END -->
 
-FastAPI 기반 상담 준비 안내와 법률 마케팅 도구를 만드는 공개 프로젝트입니다. 이 저장소의 **필수 개발 범위는 기존 접수·안내 Python action, 보안 action 9개, 법률 마케팅 강화**입니다. 앱 API는 기존 MVP를 포함해 **최대 11개**로 제한합니다.
+A public FastAPI project for consultation preparation and legal marketing drafts. The required scope of this repository is **the existing intake/guidance Python actions, nine security actions, and legal-marketing hardening**. The app is capped at **11 HTTP operations**, including the existing MVP.
 
-LangChain·LangGraph·LangSmith·RAG·임베딩·벡터 검색·memvid는 이 저장소의 필수 범위가 아니며, **[langchain-rag-research-agent](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent)에서 따로 완성**합니다. ([7. RAG·검색 기능 분리](#7-rag검색-기능-분리))
+LangChain, LangGraph, LangSmith, RAG, embeddings, vector search and memvid are **not required here**; they are **completed separately in [langchain-rag-research-agent](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent)**. (See [7. RAG and search separation](#7-rag-and-search-separation).)
 
-[한국어](README.md) | [English](README.en.md)
+## 1. Scope
 
-## 1. 개발 범위
-
-| 구분 | 포함 | 제외 (리서치 저장소로 이동) |
+| Area | In scope | Out of scope (moved to the research repo) |
 |---|---|---|
-| 접수·안내 | 접수 등록·조회, 저장된 사실 기반 비동기 안내 | 검색 근거 기반 안내 생성 |
-| 보안 | 보안 action 9개 전체와 서비스의 용량·예산·정산 관리 | RAG 자료 검사·근거 판정 |
-| 마케팅 | 게시글·후기, M01 요약, M02 답변 초안, `check_marketing_response` | 검색 결과를 활용한 마케팅 초안 |
-| 검색·생성 | 기존 OpenAI 비동기 어댑터와 fake client | LangChain·LangGraph·LangSmith·E5·memvid·Llama |
+| Intake/guidance | Create/retrieve intake, async guidance from stored facts | Retrieval-grounded guidance generation |
+| Security | All nine security actions plus capacity, budget and settlement handling | RAG document inspection and evidence gating |
+| Marketing | Posts, reviews, M01 summary, M02 reply draft, `check_marketing_response` | Marketing drafts using retrieval results |
+| Retrieval/generation | Existing OpenAI async adapter and fake client | LangChain, LangGraph, LangSmith, E5, memvid, Llama |
 
-**완료 기준은 "action이 구현·연결되고 시험을 통과했는가"입니다.** 계획 문서의 존재나 샘플 실행 성공을 완료로 보지 않습니다.
+**Completion means actions are implemented, integrated and pass tests.** A plan document or a successful sample run is not completion.
 
-## 2. 현재 구현 상태
+## 2. Current status
 
-| 구분 | 상태 |
+| Area | Status |
 |---|---|
-| 루트 MVP | 동기 접수 등록·조회 + 비동기 안내 3개 API 구현. 기존 테스트 23개 |
-| 선별 기반 `4fcc698` | 결정 DTO·불변 문맥·용량 관리자·예산 장부·위험 저장소 |
-| L01 NeMo 래퍼 / L02 문맥·세션 위험 | 보안 입력 action 기반 구현. 실제 NeMo 시험은 별도 환경으로 구분 ([구현 기록](docs/L01_L02_IMPLEMENTATION.md)) |
-| 보안 action 9개 | 2026-11-09 `feat/marketing-actions`: 9개 구현·연결. 독립 마케팅 코어·얇은 어댑터 추가. [현황·시험·제한](docs/MARKETING_IMPLEMENTATION_2026-11-09.md) |
-| 법률 마케팅 게시판·M01/M02 | 11개 API 전체 앱에 연결. 검토·마스킹한 초안만 반환하고 M02는 안전 초안만 저장. 자동 외부 게시 없음 |
-| RAG·검색 코드 | 저장소에 남아 있으나 이 저장소의 범위 밖. 리서치 저장소로 이전 예정 |
+| Root MVP | Three APIs: synchronous create/retrieve and asynchronous guidance; 23 original tests |
+| Selected foundation `4fcc698` | Decision DTOs, immutable context, admission manager, budget ledger, risk store |
+| L01 NeMo wrapper / L02 context and session risk | Security input-action foundation implemented; real NeMo tests are run separately ([record](docs/L01_L02_IMPLEMENTATION.md)) |
+| Nine security actions | All nine implemented and integrated on `feat/marketing-actions`, including the standalone marketing core and thin adapter. [Status and limitations](docs/MARKETING_IMPLEMENTATION_2026-11-09.md) |
+| Marketing board and M01/M02 | Connected to the 11-operation serving app. Only checked, masked drafts are returned/stored; no external publishing |
+| RAG/search code | Still in the repository but out of scope here; to be moved to the research repo |
 
-접수는 정의한 전화·이메일·주민번호 패턴을 **저장 전에** 가립니다. 안내는 저장값을 재검사·마스킹한 뒤 공급자에 보내고, 전체 출력 검사·최종 마스킹·문맥 검증 뒤 반환합니다. 등록의 정책 차단은 HTTP 200 + `blocked=true`이며 저장하지 않습니다. 등록·안내 모두 선택적 `X-Session-ID`를 받으며 인증 정보로 쓰지 않습니다. 정상 응답과 기존 API 3개는 유지합니다.
+Defined phone, email and national-ID patterns are masked before storage. Guidance rechecks and masks stored input before provider transmission, then inspects the complete output, masks it and validates context before returning. Registration policy blocks return HTTP 200 with `blocked=true` without saving. Registration and guidance accept an optional `X-Session-ID` grouping key, which is not authentication. Normal response shapes and the existing three APIs remain unchanged.
 
-보안·게시판 회귀는 **Python 3.14 local 214개, Python 3.12 실제 NeMo 포함 285개 통과**이며 RAG 시험과 분리했습니다. 판정 코어는 표준 라이브러리만 쓰며 파일 단독 실행 구조 시험을 통과했습니다. 기존 RAG 오류를 해결·재실행한 결과나 저장소 전체 통과가 아닙니다. 실제 NeMo rail과 fake 공급자 시험, 실제 유료 공급자 호출은 서로 다른 검증입니다. [마케팅 구현·시험 로그·마스킹 확대 측정](docs/MARKETING_IMPLEMENTATION_2026-11-09.md)을 참고하세요.
+Security/marketing regression passed **214 local cases on Python 3.14 and 285 cases including real NeMo on Python 3.12**, excluding RAG tests. Standalone policy cores use only the standard library and pass isolated file-import tests. Existing RAG failures were neither fixed nor rerun here; this is not a full-repository pass. Real NeMo with a fake provider is distinct from paid live generation. [Implementation, logs and masking measurements](docs/MARKETING_IMPLEMENTATION_2026-11-09.md).
 
-보존 브랜치 `wip/codex-legal-snapshot`은 복구용이며 `main`에 합치지 않습니다.
+Keep recovery branch `wip/codex-legal-snapshot` separate from `main`.
 
-기존 접수 MVP 팩터리(`create_app`)의 API는 다음 3개입니다. 실제 실행 대상 `app.main:app`은 `create_full_app`으로 조립한 11개 API 앱입니다.
+`create_app` preserves the three-operation MVP below. The serving target `app.main:app` uses `create_full_app` and exposes all eleven operations.
 
-| 메서드·경로 | 방식 | 정상·오류 |
+| MVP API | Execution | Contract |
 |---|---|---|
-| POST `/api/intakes` | `def` | 등록 201, 입력 오류 422 |
-| GET `/api/intakes/{intake_id}` | `def` | 조회 200, 없으면 404 |
-| POST `/api/intakes/{intake_id}/guidance` | `async def` | 저장된 사실 기반 안내, LLM 실패 502 |
+| POST `/api/intakes` | `def` | 201, invalid input 422 |
+| GET `/api/intakes/{intake_id}` | `def` | 200, missing intake 404 |
+| POST `/api/intakes/{intake_id}/guidance` | `async def` | Stored-fact guidance, provider failure 502 |
 
-메모리 데이터는 재시작하면 초기화됩니다. fake/mock 성공과 실제 공급자 호출 성공은 별도로 확인합니다.
+In-memory records disappear on restart. Fake/mock tests and real provider verification are recorded separately.
 
-## 3. 보안 action 9개는 전체 필수
+## 3. All nine security actions are required
 
-| action | 책임 |
+| Action | Responsibility |
 |---|---|
-| `validate_request_context` | 요청·snapshot·응답의 연결 확인 |
-| `check_session_risk` | 누적 위험과 기존 세션 차단 확인 |
-| `check_input_policy` | 법률 악용·jailbreak·injection·secret·privacy 검사 |
-| `mask_personal_data` | 저장·외부 전송·반환 전 정의한 개인정보 치환 |
-| `check_generation_admission` | 동시 실행·유한 대기열·대기 한도 |
-| `check_request_budget` | 원자 예산 확인·예약 |
-| `check_output_policy` | 생성 전체의 빈값·길이·정책 검사 |
-| `check_marketing_response` | 보장·과장 표현의 사람 검토 표시 |
-| `record_risk_event` | 확정 정책 차단의 중복 없는 위험 기록 |
+| `validate_request_context` | Bind request, snapshot and response |
+| `check_session_risk` | Inspect accumulated risk and existing session blocks |
+| `check_input_policy` | Legal abuse, jailbreak, injection, secrets and privacy checks |
+| `mask_personal_data` | Defined PII transformations before storage/transmission/publication |
+| `check_generation_admission` | Bounded concurrency, waiting capacity and timeout |
+| `check_request_budget` | Atomic budget check and reservation |
+| `check_output_policy` | Inspect the complete output |
+| `check_marketing_response` | Flag guarantee/exaggeration wording for human review |
+| `record_risk_event` | Record confirmed policy blocks without duplication |
 
-서비스가 **용량 확보 → 예산 예약 → 호출 → 정산 → 슬롯 반환**을 관리합니다. timeout·취소·실패 정리와 실제 NeMo rail의 호출·결과 소비를 시험했습니다. 현재 9개 action은 접수·안내·마케팅 각 대상 경계에 연결됐으며 유료 공급자 실호출은 미검증입니다.
+The service owns capacity acquisition, budget reservation, calling, settlement and release, including timeout/cancellation cleanup. All nine actions are integrated at their applicable boundaries. Marketing uses full-output policy checking, marketing review, final masking and context validation. Paid live-provider calls remain unverified.
 
-### 마케팅 강화: `check_marketing_response`
+### Marketing hardening: `check_marketing_response`
 
-법률 마케팅 게시판의 **M01 요약과 M02 답변 초안은 전체 출력 검사 후 이 action을 반드시 통과**하고, 최종 마스킹·문맥 확인 뒤에만 반환합니다. 보장·과장 표현은 검토 필요로 표시하고 안전하게 정리한 초안만 제공하며 자동 게시하지 않습니다.
+**M01 summaries and M02 reply drafts must pass `check_marketing_response` after full output inspection**, followed by final masking and context validation. Mark guarantee/exaggeration claims for review and return only a sanitized draft. Never publish externally automatically.
 
-정상 문구·보장 표현·부정/인용 문맥·개인정보·검사기 실패 사례를 테스트합니다. 정상 부정문과 보장 표현이 한 문장에 섞인 우회 사례도 포함합니다. 샘플 실행 성공과 AI 보안 확장 완료는 따로 확인합니다.
+Test normal wording, guarantees, negated/quoted claims, PII and checker failures, including mixed-negation bypass cases. Running the sample does not establish completion of AI security integration.
 
-내부 결정은 `ALLOW/BLOCK/TRANSFORM/REVIEW`, 사유는 `reasonCode/detailCode`입니다. 기존 `COST_LIMIT_BLOCKED`·`DYNAMIC_SESSION_BLOCKED`와 신규 제안을 구분합니다. 패턴 마스킹의 완전성이나 표현 검사의 법률적 적합성을 보장한다고 가정하지 않습니다.
+Internal decisions are `ALLOW/BLOCK/TRANSFORM/REVIEW`; reasons are `reasonCode/detailCode`. Distinguish existing `COST_LIMIT_BLOCKED` and `DYNAMIC_SESSION_BLOCKED` from new proposals. Do not claim complete PII coverage or automated legal-advertising compliance.
 
-## 4. 최종 앱 API는 최대 11개
+## 4. At most 11 application APIs
 
-아래 11개 operation을 `app.main:app`에서 제공합니다. 기존 MVP 팩터리 3개와 전체 앱 11개는 각각 별도 시험으로 고정합니다.
+The serving app `app.main:app` implements the following eleven operations. The legacy MVP factory remains separately tested without changing its existing three-path regression test.
 
-| 기능 | 메서드·경로 | 개수 |
+| Group | Operations | Count |
 |---|---|---|
-| 기존 접수 | POST `/api/intakes`, GET `/api/intakes/{intake_id}`, POST `/api/intakes/{intake_id}/guidance` | 3 |
-| 상태 | GET `/health` | 1 |
-| 게시글 | POST·GET `/api/posts`, GET `/api/posts/{postId}` | 3 |
-| 후기 | POST·GET `/api/posts/{postId}/reviews` | 2 |
-| AI 마케팅 | POST `/api/posts/{postId}/ai-summary`, POST `/api/reviews/{reviewId}/reply-draft` | 2 |
-| 합계 | 메서드와 경로의 조합 | **11** |
+| Existing intake | Create, retrieve, guidance | 3 |
+| Health | GET `/health` | 1 |
+| Posts | POST/GET `/api/posts`, GET `/api/posts/{postId}` | 3 |
+| Reviews | POST/GET `/api/posts/{postId}/reviews` | 2 |
+| Marketing AI | POST `/api/posts/{postId}/ai-summary`, POST `/api/reviews/{reviewId}/reply-draft` | 2 |
+| Total | Method/path combinations | **11** |
 
-이전 상세 설계의 21개는 과거 후보 목록입니다. 게시글 수정·삭제·독립 Chat/SSE·단독 guardrail API·검색 API를 여기에 더하지 않습니다. 동기 비교는 별도 학습 앱에서 진행합니다.
+The older 21-API design is a historical candidate list. Do not add independent chat/SSE, post edit/delete, standalone guardrail APIs or search APIs. Keep synchronous comparisons in a separate learning app.
 
-## 5. 개발 순서와 최소 학습 요구사항
+## 5. Development order and learning baseline
 
-개발은 **보안 action 9개 완성 → 서비스 경계(용량·예산·정산) → 게시판·후기 → M01/M02 + 마케팅 검사 → 회귀·통합 시험** 순서입니다.
+Order: **finish the nine security actions → service boundaries (capacity, budget, settlement) → posts/reviews → M01/M02 with marketing checks → regression and integration tests.**
 
-기초 리뷰·답글 예제는 다음 순서만 유지합니다.
+Keep the foundational review/reply example brief:
 
-1. **프로젝트:** 빈 폴더의 `uv init` → `uv add "fastapi[standard]"` → 패키지 폴더 → `pyproject.toml`의 `entrypoint = "app.main:app"` 설정.
-2. **리뷰 API:** 엔티티 → 딕셔너리 저장소 → DTO → 예외·처리기 → 서비스 → 의존성 함수 → 라우터 → `main.py` 조립.
-3. **답글 API:** `uv add pydantic-settings openai` → 설정 → LLM client → 답글 서비스 → 의존성 함수 → 비동기 핸들러 → lifespan. `core/config.py`와 `clients/llm_client.py`는 기존 예제 구조를 참고할 수 있습니다.
+1. In an empty folder: `uv init`, `uv add "fastapi[standard]"`, package folders and `entrypoint = "app.main:app"`.
+2. Entity → dictionary repository → DTO → exceptions/handlers → service → dependency functions → router → `main.py`.
+3. `uv add pydantic-settings openai` → settings → LLM client → reply service → dependencies → async handler → lifespan. Existing config/client examples may be reused.
 
-완성 기준은 `uv run fastapi dev`, `/docs`·Postman의 세 API 호출, 등록 201·잘못된 입력 422·없는 리뷰 404, 저장 리뷰 기반 답글과 실제 서버 로그의 `MainThread` 확인입니다. [독립 리뷰 예제](ohgi-review-server/README.md)는 루트 접수 API와 구분합니다.
+Acceptance: `uv run fastapi dev`, three APIs in Swagger/Postman, 201/422/404, a reply based on the saved review and `MainThread` in the real server log. The [separate review example](ohgi-review-server/README.md) is not the root intake app.
 
-심화는 **별점 1~2 사과·공감 / 3 공감·개선 / 4~5 감사**, 검사 완료 답글의 저장·조회, 별도 `def`+동기 client와 비동기 client의 비교입니다. 주력 M02는 비동기로 유지하며 어느 별점도 마케팅 검사를 생략하지 않습니다.
+Extensions: rating-based tone (1–2 apology/empathy, 3 empathy/improvement, 4–5 thanks), storing inspected replies and returning them on review lookup, and a separate `def`/sync-client comparison. Main M02 remains async and all ratings pass marketing checks.
 
-`.env`는 Git에 올리지 않습니다. 기초 학습에서는 구조를 직접 설명·작성하고 AI는 자료구조·문법·오류 이해에 보조적으로 사용합니다. 막히면 기존 `HOWTO-chap01.md`·`HOWTO-chap02.md`·`HOWTO-chap03.md`를 참고합니다.
+Never commit `.env`. For foundational learning, construct and explain the layers yourself; use AI for data structures, syntax and error interpretation. Consult existing HOWTO-chap01/02/03 notes as needed.
 
-## 6. 현재 MVP 실행
+## 6. Run the current MVP
 
-저장소 루트에서 실행합니다. 기존 프로젝트에서 `uv init`을 다시 하지 않습니다.
+From the repository root; do not run `uv init` again:
 
 ```powershell
 uv sync --python 3.14
@@ -138,33 +138,32 @@ uv run fastapi dev
 Swagger: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ```powershell
-# local 범위의 회귀 시험. 실제 NeMo 시험은 별도 환경으로 구분합니다.
 uv run pytest -q -m "not nemo"
 ```
 
-실제 OpenAI 키·모델 접근은 별도 검증합니다. 보안 전용 환경과 전체 시험 방법은 [구현 기록](docs/L01_L02_IMPLEMENTATION.md)을 참고합니다.
+Verify real OpenAI credentials and model access separately. The [L01/L02 record](docs/L01_L02_IMPLEMENTATION.md) describes the dedicated security runtime and full test procedure.
 
-## 7. RAG·검색 기능 분리
+## 7. RAG and search separation
 
-아래 기능은 **[langchain-rag-research-agent](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent)로 모아서 따로 완성**합니다. 이 저장소에는 새로 추가하지 않습니다.
+The following are **collected and completed separately in [langchain-rag-research-agent](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent)**. Do not add them here.
 
-- LangChain · LangGraph · LangSmith
-- RAG · 임베딩(E5) · Chroma 벡터 검색 (memvid는 테스트 환경에서 불안정하여 개발 기본 경로에서 제외)
-- Llama 생성 어댑터, 합성 안내문 기반 검색 평가
+- LangChain, LangGraph, LangSmith
+- RAG, embeddings (E5), Chroma vector search (memvid is excluded from the default development path because it was unstable in the test environment)
+- Llama generation adapter and synthetic-document retrieval evaluation
 
-이전 대상 후보(경로는 이전 시점에 다시 확인):
+Candidates to move (re-verify paths at move time):
 
-| 구분 | 경로 |
+| Area | Path |
 |---|---|
-| 앱 코드 | `app/rag/` |
-| 실행 환경 | `rag-runtime/` |
-| 스크립트 | `scripts/` 중 E5·memvid·검색 평가 관련 파일 |
-| 자료·시험 | `fixtures/rag/`, `tests/rag/`, `tests/test_rag_b03_b05.py` |
-| 문서 | `docs/RAG_*.md`, `docs/CLAUDE_RAG_DESIGN_REVIEW.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/` |
+| App code | `app/rag/` |
+| Runtime | `rag-runtime/` |
+| Scripts | E5/memvid/retrieval-evaluation files under `scripts/` |
+| Data and tests | `fixtures/rag/`, `tests/rag/`, `tests/test_rag_b03_b05.py` |
+| Docs | `docs/RAG_*.md`, `docs/CLAUDE_RAG_DESIGN_REVIEW.md`, `docs/EMBEDDING_RETRIEVAL_STUDY.md`, `docs/evidence/` |
 
-이전이 끝나기 전까지 위 파일은 저장소에 남아 있지만 **이 저장소의 완료 기준에 포함하지 않습니다.** 이전 후 리서치 저장소에서 필요하면 보안 action을 재사용 모듈로 연결합니다.
+Until the move is complete these files remain in the repository but **are not part of this repository's completion criteria.** Afterwards the research repo can reuse the security actions as a shared module if needed.
 
-## 참고 문서
+## References
 
-- [전체 보안 이전 목표](docs/SECURITY_MIGRATION_PLAN.md) · [마케팅 게시판 계약](docs/LEGAL_MARKETING_BOARD.md)
-- [로컬 L01/L02 범위와 검증 기록](docs/L01_L02_IMPLEMENTATION.md)
+- [Security migration target](docs/SECURITY_MIGRATION_PLAN.md) · [Marketing board contract](docs/LEGAL_MARKETING_BOARD.md)
+- [Local L01/L02 scope and verification record](docs/L01_L02_IMPLEMENTATION.md)

@@ -8,7 +8,7 @@ from markdown_it import MarkdownIt
 
 DOCS = Path(__file__).resolve().parent
 ROOT = DOCS.parent
-source = (ROOT / 'README.md').read_text(encoding='utf-8')
+source = (ROOT / 'README.ko.md').read_text(encoding='utf-8')
 md = MarkdownIt('commonmark', {'html': True}).enable('table')
 tokens = md.parse(source)
 toc = []
@@ -35,7 +35,7 @@ study = (DOCS / 'study-guide.html').read_text(encoding='utf-8')
 style = re.search(r'<style>(.*?)</style>', study, flags=re.S).group(1)
 nav = ''.join(f'<a href="#{a}">{escape(t)}</a>' for a,t in toc)
 html = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>legal-intake-fastapi-lab · README</title><style>{style}</style></head><body>
-<header class="top"><strong>LEGAL INTAKE / PROJECT README</strong><span>SECURITY + RETRIEVAL · 2026-11-06</span><a href="../README.md">Markdown 원문</a><a href="rag-basic-dark-tablet.html">기본 공부자료</a><a href="rag-architecture-dark-tablet.html">구조 검수</a></header>
+<header class="top"><strong>LEGAL INTAKE / PROJECT README</strong><span>SECURITY + RETRIEVAL · 2026-11-06</span><a href="../README.ko.md">Markdown 원문</a><a href="rag-basic-dark-tablet.html">기본 공부자료</a><a href="rag-architecture-dark-tablet.html">구조 검수</a></header>
 <div class="layout"><details class="toc" open><summary>README 목차</summary><nav aria-label="README 목차">{nav}</nav></details><article>{body}<footer class="bottom">현재 MVP·리뷰 참고본·후속 확장 설계의 구현 상태를 구분합니다.</footer></article></div></body></html>'''
 (DOCS / 'readme-preview.html').write_text(html, encoding='utf-8')
 assert len(toc) == 10
