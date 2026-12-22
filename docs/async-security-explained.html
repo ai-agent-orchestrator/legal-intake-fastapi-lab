@@ -7,7 +7,7 @@
 <p><strong>주말 확장 도메인:</strong> 식당 리뷰 원형을 법률 마케팅 게시판으로 응용한다. <code>mask_personal_data</code>·<code>check_request_budget</code>·<code>check_marketing_response</code>를 우선 학습할 필수 3개로 묶는다. 기존 9개 설계는 유지하며 아직 구현 상태는 아니다. <a href="LEGAL_MARKETING_BOARD.md">법률 게시판 적용 이유·실행 순서·완성 기준</a>을 함께 읽는다.</p>
 <p>2026-11-04 · <strong>추천안을 채택해 설계 범위를 확정했다. 구현·설치는 아직 하지 않았다.</strong> 기존 7개에 validate_request_context와 check_generation_admission을 추가해 총 9개다. API 21개 계획은 유지한다. action 이름은 NVIDIA 내장 함수가 아니라 이 프로젝트의 사용자 정의 이름이다.</p>
 <p>핵심은 '검사를 더 많이 넣는다'가 아니라 <strong>어느 요청의 데이터를 검사했고, 언제 실행을 허용하며, 중단해도 자원이 정리되는지</strong>를 명확하게 만드는 것이다. 이 해설은 도입 이유를 먼저 설명하고, 구현 계약과 실험 기준을 함께 정한다.</p>
-<p>제공된 수업 과제는 별도 ohgi-review-server의 동기 리뷰 등록·조회와 비동기 답글 3개 API다. 여기에 NeMo 9개를 모두 넣지 않는다. 9개 action과 필수 마케팅 검사는 주력 Legal Intake 챗봇·M01/M02 확장에 적용한다. 두 앱의 요구·검증 상태를 구분한다.</p>
+<p>제공된 수업 과제는 별도 penguincoach-review-server의 동기 리뷰 등록·조회와 비동기 답글 3개 API다. 여기에 NeMo 9개를 모두 넣지 않는다. 9개 action과 필수 마케팅 검사는 주력 Legal Intake 챗봇·M01/M02 확장에 적용한다. 두 앱의 요구·검증 상태를 구분한다.</p>
 <h2 id="reason-1">1. 정책과 실행 방식을 구분하기</h2>
 <p>개인정보를 가리고 위험 요청을 막는 정책은 동기/비동기 또는 Spring/FastAPI에 따라 무조건 달라지지 않는다. 달라지는 것은 호출 방식, 공유 상태 관리, 취소·timeout 처리, 답변 공개 시점이다. Spring도 비동기 요청을 처리할 수 있고 Java 서버에서도 예산 경쟁·상태 혼합 문제가 생길 수 있다.</p>
 <div class="table-wrap"><table>

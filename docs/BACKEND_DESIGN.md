@@ -20,7 +20,7 @@
 
 **브라우저·Swagger → Uvicorn/ASGI → FastAPI → Python 서비스·NeMo actions → OpenAI** 구조다. 실행 경로에 Spring Boot를 두지 않는다. JWT, 사용자 가입·로그인, ROLE별 권한, Spring 프록시, JPA·운영 DB·Actuator는 이번 단계에서 구현하지 않는다.
 
-**제공된 과제 명세 확정:** ohgi-review-server는 POST /api/reviews(def), GET /api/reviews/{review_id}(def), POST /api/reviews/{review_id}/reply(async def)로 구현했다. 수업 과제 3개와 이 문서의 주력 확장 21개는 별도 앱·계약이다. 주력 확장은 비동기를 유지하며 초기 GET /posts 예제는 참고용이다. 과제 서버에는 NeMo·인증·운영 DB를 추가하지 않는다.
+**제공된 과제 명세 확정:** penguincoach-review-server는 POST /api/reviews(def), GET /api/reviews/{review_id}(def), POST /api/reviews/{review_id}/reply(async def)로 구현했다. 수업 과제 3개와 이 문서의 주력 확장 21개는 별도 앱·계약이다. 주력 확장은 비동기를 유지하며 초기 GET /posts 예제는 참고용이다. 과제 서버에는 NeMo·인증·운영 DB를 추가하지 않는다.
 
 M01/M02는 게시판 데이터를 사용하는 주력 비동기 AI 확장이며 마케팅 action은 이번 필수다. 별도 과제 앱의 답글도 await로 호출하며 등록·조회 def 핸들러에서 asyncio.run으로 AI를 억지 실행하지 않는다.
 
@@ -248,7 +248,7 @@ Python 3.14는 학원 실행 기준이다. NeMo의 실제 배포 패키지·의�
 
 ## 근거 및 공식 문서
 
-로컬 기준: `legal-ai-intake-security-server/docs/API_STATUS_SPEC.md`, `api/AiController.java`, `api/LegalGuardrailController.java`, `api/LegalOutputGuardrailController.java`, `dto/AiChatRequest.java`, `dto/AiChatResponse.java`, `riskengine/LegalFixedGuardService.java`, `riskengine/LegalDynamicGuardService.java`, `cost/AiCostControlService.java`. Java 경로는 `backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/` 기준.
+로컬 기준: `legal-ai-intake-security-server/docs/API_STATUS_SPEC.md`, `api/AiController.java`, `api/LegalGuardrailController.java`, `api/LegalOutputGuardrailController.java`, `dto/AiChatRequest.java`, `dto/AiChatResponse.java`, `riskengine/LegalFixedGuardService.java`, `riskengine/LegalDynamicGuardService.java`, `cost/AiCostControlService.java`. Java 경로는 `backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/` 기준.
 
 - [FastAPI async와 일반 함수의 실행 차이](https://fastapi.tiangolo.com/async/)
 - [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/)

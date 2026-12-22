@@ -1,4 +1,4 @@
-# ohgi-review-server
+# penguincoach-review-server
 
 > **개인 복습용 AI 생성 참고본**으로 구분합니다. 강사는 구조를 직접 세우고 AI는 문법·자료구조·오류 이해에 제한해 활용하라고 안내했습니다. 제출용 코드는 수업 규칙에 맞춰 직접 구성할 때 비교 자료로 사용하고, 이 참고본을 직접 작성한 제출물로 표시하지 않습니다.
 
@@ -27,7 +27,7 @@
 현재 PC에 이미 준비된 가상환경을 재사용할 수 있습니다.
 
 ```powershell
-cd C:\myLectureWs\legal-intake-fastapi-lab\ohgi-review-server
+cd C:\myLectureWs\legal-intake-fastapi-lab\penguincoach-review-server
 C:\myLectureWs\fastapi-openai-practice\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8011
 ```
 

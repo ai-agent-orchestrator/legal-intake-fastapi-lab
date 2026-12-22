@@ -40,7 +40,7 @@ assert len({(a[3],a[4]) for a in APIS}) == 21
 SYNC_IDS = set()  # Business APIs are async; the tiny sync demo is a separate app.
 catalog = [dict(zip(['id','phase','origin','method','path','change'],a), executionModel='sync' if a[0] in SYNC_IDS else 'async') for a in APIS]
 assert all(a['executionModel']=='async' for a in catalog)
-(ROOT/'api-catalog.json').write_text(json.dumps({'status':'DRAFT_NOT_IMPLEMENTED','sourceDate':'2026-11-04','originalCount':37,'selectedOriginal':11,'excludedOriginal':26,'newProposed':10,'targetCount':21,'syncCount':0,'asyncCount':21,'courseworkApp':{'directory':'ohgi-review-server','status':'IMPLEMENTED_FAKE_AND_MOCK_TESTED','syncCount':2,'asyncCount':1,'includedInApiTargetCount':False},'apis':catalog,'excludedIds':EXCLUDED},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(ROOT/'api-catalog.json').write_text(json.dumps({'status':'DRAFT_NOT_IMPLEMENTED','sourceDate':'2026-11-04','originalCount':37,'selectedOriginal':11,'excludedOriginal':26,'newProposed':10,'targetCount':21,'syncCount':0,'asyncCount':21,'courseworkApp':{'directory':'penguincoach-review-server','status':'IMPLEMENTED_FAKE_AND_MOCK_TESTED','syncCount':2,'asyncCount':1,'includedInApiTargetCount':False},'apis':catalog,'excludedIds':EXCLUDED},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 BG,PANEL,LINE,TEXT,MUTED,CYAN,BLUE,AMBER = '#0e1725','#162438','#2b405b','#e8eff7','#adbed2','#6bd6e8','#68a8ff','#f0c57a'
 def svg_start(title,h=430):

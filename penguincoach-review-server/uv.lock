@@ -757,7 +757,7 @@ wheels = [
 ]
 
 [[package]]
-name = "ohgi-review-server"
+name = "penguincoach-review-server"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

@@ -9,7 +9,7 @@
   "syncCount": 0,
   "asyncCount": 21,
   "courseworkApp": {
-    "directory": "ohgi-review-server",
+    "directory": "penguincoach-review-server",
     "status": "IMPLEMENTED_FAKE_AND_MOCK_TESTED",
     "syncCount": 2,
     "asyncCount": 1,

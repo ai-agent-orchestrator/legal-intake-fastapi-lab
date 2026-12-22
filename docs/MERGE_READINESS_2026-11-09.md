@@ -30,7 +30,7 @@
 
 | 분류 | 확인 내용 | 처리·한계 |
 |---|---|---|
-| 환경 파일 | 변경 목록에 `.env.example` 1개 있음. 대상 트리에는 ohgi-review-server/.env.example도 있으나 이 변경 목록에는 없음. 실제 `.env`는 추적 목록에서 발견되지 않음 | 이름만 확인. 내용 미검증이므로 환경 예시 파일에 비밀이 없다고 보증하지 않음 |
+| 환경 파일 | 변경 목록에 `.env.example` 1개 있음. 대상 트리에는 penguincoach-review-server/.env.example도 있으나 이 변경 목록에는 없음. 실제 `.env`는 추적 목록에서 발견되지 않음 | 이름만 확인. 내용 미검증이므로 환경 예시 파일에 비밀이 없다고 보증하지 않음 |
 | 기존 작업의 금지 경로와 겹침 | 대상 변경에는 app/security/policy_core.py, app/security/marketing_core.py, docs/evidence/**가 포함됨 | 과거 보안·마케팅 구현 커밋의 변경이다. A2 또는 이번 L1에서 수정한 것이 아님. 금지 파일이 전혀 없는 변경 묶음이라고 표시하지 않음 |
 | RAG 소스·런타임 | app/rag/**, rag-runtime/**, tests/rag/**는 대상 브랜치의 공통 조상 대비 변경 없음 | 작업 트리에 기존 rag-runtime/pyproject.toml·uv.lock 수정이 별도로 있음. 이번 기록·커밋에서 제외하고 보존 |
 | 비밀 패턴 후보 | private key header·공급자/GitHub/AWS 형태 검색에서 후보 1개: tests/test_policy_actions.py:27 | 명시적인 합성 키 입력 차단 시험 문자열. 실키 근거 없음. 비밀 원문은 기록하지 않음 |

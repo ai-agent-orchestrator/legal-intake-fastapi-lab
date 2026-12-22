@@ -18,7 +18,7 @@ flowchart TD
     Capacity -. overload .-> Error["503 / SSE error · no risk score"]
     Board --> Store["async memory store · synthetic data · immutable snapshots"]
     AI -. M endpoints read immutable snapshot .-> Store
-    Study["별도 ohgi-review-server 과제"] --> Pool["def · 리뷰 등록/조회 · 201/422/404"]
+    Study["별도 penguincoach-review-server 과제"] --> Pool["def · 리뷰 등록/조회 · 201/422/404"]
     Study --> ReplyAsync["async def · 저장 리뷰 프롬프트 → await LLM · 실패 502"]
     Rules --> Reply
     Check --> Reply
